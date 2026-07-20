@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Optimization Meta Tags -->
+    <title>Babu Banarasi Das University (BBDU) - Examination Result Portal Clone</title>
+    <meta name="description" content="Official examination result verification and check portal for Babu Banarasi Das University (BBDU), Lucknow. Access academic marksheets, verify student records, and download PDF transcripts.">
+    <meta name="keywords" content="BBDU, Babu Banarasi Das University, BBD Lucknow, Result Check, Student Portal, Examination Result, B.Tech Results, SGPA Calculator">
+    <meta name="author" content="Antigravity AI Pair Programmer">
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Branding Link Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Theme Toggle Inline Script (Prevents White Flashing on Dark Mode) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('bbdu-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Official Announcement Bar -->
+    <div class="top-announcement-bar">
+        <div class="announcement-content">
+            <span class="announcement-badge">OFFICIAL PORTAL</span>
+            <span class="announcement-text">Babu Banarasi Das University (BBDU), Lucknow — Examination Result & Marks Verification Portal</span>
+            <span class="announcement-tag">📍 Faizabad Road, Lucknow</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" id="bbdu-logo-link" class="logo-section" aria-label="BBDU Home">
+                <div class="crest-emblem">
+                    <img src="images/bbd_logo.svg" alt="BBD University Logo" class="nav-seal-img">
+                </div>
+                <div class="university-info">
+                    <span class="univ-title">Babu Banarasi Das University</span>
+                    <span class="univ-sub">Lucknow, Uttar Pradesh, India</span>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Theme">
+                    <!-- SVG Sun Icon -->
+                    <svg id="theme-sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <!-- SVG Moon Icon -->
+                    <svg id="theme-moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button id="admin-trigger-btn" class="admin-trigger-btn">
+                    <!-- SVG Settings/Dashboard Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    Admin Console
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main>
+        <!-- Background Vector Blobs for Aesthetics -->
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+
+        <!-- SECTION 1: SEARCH & VERIFICATION PANEL + CAMPUS SHOWCASE HERO -->
+        <section id="search-section" aria-labelledby="main-heading">
+            <h1 id="main-heading" style="display:none;">BBDU Lucknow Results Verification Portal</h1>
+            
+            <div class="portal-hero-wrapper">
+                <!-- Portal Verification Form Card -->
+                <div class="portal-card">
+                    <div class="portal-card-header">
+                        <h2>Examination Result Portal</h2>
+                        <p>Enter student details below to verify academic marks & generate official transcript reports.</p>
+                    </div>
+                    
+                    <!-- Verification Form -->
+                    <form id="result-search-form" autocomplete="off" onsubmit="return false;">
+                        <!-- Roll Number Input -->
+                        <div class="form-group">
+                            <input type="text" id="student-roll-no" class="form-input" placeholder=" " required maxlength="10" minlength="10" pattern="\d{10}">
+                            <label for="student-roll-no" class="form-label">Student Roll Number (10 Digits)</label>
+                        </div>
+                        
+                        <!-- Student Name Input -->
+                        <div class="form-group">
+                            <input type="text" id="student-name" class="form-input" placeholder=" " required>
+                            <label for="student-name" class="form-label">Student Name (Full Name)</label>
+                        </div>
+
+                        <!-- Mother's Name Input -->
+                        <div class="form-group">
+                            <input type="text" id="student-mother-name" class="form-input" placeholder=" " required>
+                            <label for="student-mother-name" class="form-label">Mother's Name</label>
+                        </div>
+
+                        <!-- Exam Session Dropdown -->
+                        <div class="form-group">
+                            <select id="exam-session" class="form-input" required>
+                                <option value="Even Semester Examination - June 2026" selected>Even Semester Examination (June 2026)</option>
+                                <option value="Odd Semester Examination - Dec 2025">Odd Semester Examination (Dec 2025)</option>
+                                <option value="Even Semester Examination - June 2025">Even Semester Examination (June 2025)</option>
+                                <option value="Odd Semester Examination - Dec 2024">Odd Semester Examination (Dec 2024)</option>
+                            </select>
+                            <label for="exam-session" class="form-label">Examination Session</label>
+                            <div class="select-arrow">&#9662;</div>
+                        </div>
+
+                        <!-- Visual CAPTCHA System -->
+                        <div class="captcha-container">
+                            <div class="captcha-box" id="captcha-box-display">
+                                <span class="captcha-noise"></span>
+                                <!-- Captcha character tokens loaded dynamically -->
+                            </div>
+                            <button type="button" id="refresh-captcha-btn" class="refresh-captcha-btn" title="Refresh Captcha" aria-label="Refresh Captcha">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                            </button>
+                        </div>
+
+                        <!-- Captcha TextInput -->
+                        <div class="form-group">
+                            <input type="text" id="captcha-input" class="form-input" placeholder=" " required>
+                            <label for="captcha-input" class="form-label">Enter CAPTCHA Code</label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="check-result-submit-btn" class="submit-btn">
+                            <!-- SVG Shield/Verification Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            Verify & Show Result
+                        </button>
+                    </form>
+
+                    <!-- Autofill Mock Helper Panel -->
+                    <div class="quick-fill-panel">
+                        <div class="quick-fill-title">Quick-Fill Sandbox Profiles</div>
+                        <div id="quick-fill-badges" class="quick-fill-badges">
+                            <!-- Dynamic badges of preloaded students -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BBD Lucknow Campus Interactive Showcase Side-Card -->
+                <div class="campus-showcase-card">
+                    <div class="showcase-header">
+                        <div class="showcase-title-group">
+                            <span class="showcase-badge">BBD LUCKNOW CAMPUS</span>
+                            <h3 id="showcase-title">BBDU Academic Main Building</h3>
+                        </div>
+                        <div class="showcase-location">📍 Faizabad Road, Lucknow</div>
+                    </div>
+
+                    <div class="showcase-img-wrapper">
+                        <img id="showcase-featured-img" src="images/bbd_campus_main.png" alt="BBD Lucknow Campus Main Building">
+                        <div class="showcase-overlay-caption" id="showcase-caption">
+                            State-of-the-art campus spread across 100+ acres on Faizabad Road, Lucknow.
+                        </div>
+                    </div>
+
+                    <!-- Campus View Selector Tabs -->
+                    <div class="showcase-tabs">
+                        <button class="showcase-tab-btn active" data-img="images/bbd_campus_main.png" data-title="BBDU Academic Main Building" data-caption="State-of-the-art campus spread across 100+ acres on Faizabad Road, Lucknow.">
+                            Main Building
+                        </button>
+                        <button class="showcase-tab-btn" data-img="images/bbd_stadium.png" data-title="Dr. Akhilesh Das Gupta Stadium" data-caption="International standard sports arena for cricket, athletics and university tournaments.">
+                            Sports Stadium
+                        </button>
+                        <button class="showcase-tab-btn" data-img="images/bbd_auditorium.png" data-title="Central Library & Auditorium" data-caption="Dr. Akhilesh Das Auditorium & digital research library for academic excellence.">
+                            Central Library
+                        </button>
+                    </div>
+
+                    <!-- Key Campus Highlights Badges -->
+                    <div class="showcase-stats-grid">
+                        <div class="showcase-stat-item">
+                            <span class="stat-icon">🏆</span>
+                            <span class="stat-label">NAAC Grade A+</span>
+                        </div>
+                        <div class="showcase-stat-item">
+                            <span class="stat-icon">🏛️</span>
+                            <span class="stat-label">UGC Recognized</span>
+                        </div>
+                        <div class="showcase-stat-item">
+                            <span class="stat-icon">🎓</span>
+                            <span class="stat-label">50,000+ Students</span>
+                        </div>
+                        <div class="showcase-stat-item">
+                            <span class="stat-icon">📚</span>
+                            <span class="stat-label">100+ Programs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 1.5: BBD LUCKNOW CAMPUS LANDMARKS GALLERY -->
+            <div class="campus-gallery-section">
+                <div class="gallery-header">
+                    <h2>Babu Banarasi Das University — Campus Infrastructure</h2>
+                    <p>Click any photograph below to view full-screen campus gallery.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-card" data-img="images/bbd_campus_main.png" data-caption="BBDU Academic Main Block — BBD City, Faizabad Road, Lucknow, Uttar Pradesh.">
+                        <div class="gallery-img-box">
+                            <img src="images/bbd_campus_main.png" alt="BBD Main Building">
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Main Academic Block</h4>
+                            <p>Faizabad Road Campus Entrance</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-img="images/bbd_stadium.png" data-caption="Dr. Akhilesh Das Gupta Sports Complex & Stadium — BBDU Lucknow.">
+                        <div class="gallery-img-box">
+                            <img src="images/bbd_stadium.png" alt="Dr. Akhilesh Das Gupta Stadium">
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Dr. Akhilesh Das Gupta Stadium</h4>
+                            <p>International Sports Ground</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-img="images/bbd_auditorium.png" data-caption="Dr. Akhilesh Das Auditorium & Central Research Library Building.">
+                        <div class="gallery-img-box">
+                            <img src="images/bbd_auditorium.png" alt="BBD Central Library & Auditorium">
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Central Library & Auditorium</h4>
+                            <p>Academic & Event Center</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: OFFICIAL MARKSHEET VIEWER (HIDDEN BY DEFAULT) -->
+        <section id="result-display-section" aria-labelledby="marksheet-heading">
+            <h2 id="marksheet-heading" style="display:none;">Student Marksheet Report Card</h2>
+            <!-- Back & Print Button Toolbar -->
+            <div class="result-actions-bar">
+                <button id="back-to-search-btn" class="btn-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Back to Search
+                </button>
+                <button id="print-marksheet-btn" class="btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Print / Save PDF
+                </button>
+            </div>
+
+            <!-- Official Styled Academic Marksheet Card -->
+            <div class="result-card-container" id="marksheet-container">
+                <!-- Subtle background seal watermark -->
+                <div class="result-watermark">
+                    <img src="images/bbd_logo.svg" alt="Watermark BBDU Seal" class="wm-seal-img">
+                    <span class="wm-text">BBDU</span>
+                </div>
+
+                <!-- Marksheet Header -->
+                <div class="marksheet-header">
+                    <div class="marksheet-crest">
+                        <img src="images/bbd_logo.svg" alt="Official Crest Logo" class="marksheet-seal-icon">
+                    </div>
+                    <div class="marksheet-title-block">
+                        <h2>Babu Banarasi Das University</h2>
+                        <p class="univ-desc">Established under UP Act No. 25 of 2010 | Recognized by UGC & Govt. of Uttar Pradesh</p>
+                        <p class="univ-desc">Sector-B, Akhilesh Das Nagar, Faizabad Road, Lucknow-226028, U.P., India</p>
+                        <h3 class="doc-title" id="marksheet-session-title">GRADE CARD - JUNE 2026</h3>
+                    </div>
+                    <div class="serial-no" id="marksheet-serial-no">S.No: BBDU/2026/87492</div>
+                </div>
+
+                <!-- Student Personal Metadata Table -->
+                <div class="student-meta-container">
+                    <div class="student-meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Roll Number:</span>
+                            <span class="meta-value" id="ms-roll-no">1210673026</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Enrollment No:</span>
+                            <span class="meta-value" id="ms-enroll-no">BBDU1210673026</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Student Name:</span>
+                            <span class="meta-value" id="ms-student-name">Rahul Sharma</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Father's Name:</span>
+                            <span class="meta-value" id="ms-father-name">Suresh Kumar Sharma</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Mother's Name:</span>
+                            <span class="meta-value" id="ms-mother-name">Sunita Sharma</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">School:</span>
+                            <span class="meta-value" id="ms-school">School of Computer Applications</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Course / Branch:</span>
+                            <span class="meta-value" id="ms-course">MCA (Master of Computer Applications)</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Semester / Year:</span>
+                            <span class="meta-value" id="ms-semester">IV Semester / II Year</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Student Status:</span>
+                            <span class="meta-value" id="ms-status">REGULAR</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Session:</span>
+                            <span class="meta-value" id="ms-session">2025-2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Semester Marks Table -->
+                <div class="marks-table-wrapper">
+                    <table class="marks-table" id="ms-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Course Code</th>
+                                <th style="width: 45%;">Course Title</th>
+                                <th class="text-center" style="width: 10%;">Credits</th>
+                                <th class="text-center" style="width: 15%;">Letter Grade</th>
+                                <th class="text-center" style="width: 15%;">Grade Point</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ms-table-body">
+                            <!-- Dynamic subject items row filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Performance Metrics Aggregation -->
+                <div class="marksheet-summary-box">
+                    <div class="summary-metric">
+                        <span class="metric-title">Total Credits</span>
+                        <span class="metric-val" id="ms-total-credits">24</span>
+                    </div>
+                    <div class="summary-metric">
+                        <span class="metric-title">SGPA (Current Sem)</span>
+                        <span class="metric-val" id="ms-sgpa">8.75</span>
+                    </div>
+                    <div class="summary-metric">
+                        <span class="metric-title">CGPA (Cumulative)</span>
+                        <span class="metric-val" id="ms-cgpa">8.42</span>
+                    </div>
+                    <div class="summary-metric">
+                        <span class="metric-title">Result Status</span>
+                        <span class="metric-val pass" id="ms-result-status">PASS</span>
+                    </div>
+                </div>
+
+                <!-- Signature & Official Stamp Section -->
+                <div class="endorsement-row">
+                    <div class="sig-block">
+                        <div class="sig-digital">Ref: BBDU/VALID/E-98242</div>
+                        <div class="sig-title" style="margin-top: 1.5rem;">Date of Declaration</div>
+                        <div style="font-size: 0.8rem; font-weight: 500;" id="ms-declaration-date">June 28, 2026</div>
+                    </div>
+                    <div class="sig-block">
+                        <div class="sig-img-wrapper">
+                            <img src="images/checker_sig.png" alt="Checked By Signature" class="sig-handwritten-img">
+                        </div>
+                        <div class="sig-line"></div>
+                        <div class="sig-title">Prepared & Checked By</div>
+                        <div class="sig-digital">Digitally Verified</div>
+                    </div>
+                    <div class="sig-block sig-controller">
+                        <img src="images/bbd_logo.svg" alt="Official Seal Stamp" class="official-stamp-seal">
+                        <div class="sig-img-wrapper">
+                            <img src="images/controller_sig.png" alt="Controller Signature" class="sig-handwritten-img">
+                        </div>
+                        <div class="sig-line"></div>
+                        <div class="sig-title">Controller of Examinations</div>
+                        <div class="sig-digital">BBD University Lucknow</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ADMIN CONSOLE DRAWER -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <section id="admin-drawer" class="admin-drawer" aria-labelledby="admin-title">
+        <div class="admin-header">
+            <h2 id="admin-title">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                Administration Dashboard
+            </h2>
+            <button id="admin-close-btn" class="admin-close-btn" aria-label="Close Admin Console">&times;</button>
+        </div>
+
+        <div class="admin-content">
+            <!-- Tabs Menu -->
+            <nav class="admin-tabs" aria-label="Admin Sections">
+                <button id="tab-btn-db" class="tab-btn active">Database</button>
+                <button id="tab-btn-add" class="tab-btn">Add Student</button>
+                <button id="tab-btn-stats" class="tab-btn">Analytics</button>
+            </nav>
+
+            <!-- TAB 1: Database View -->
+            <div id="tab-pane-db" class="admin-tab-pane active">
+                <div class="db-table-wrapper">
+                    <table class="db-table">
+                        <thead>
+                            <tr>
+                                <th>Roll Number</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>SGPA</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-student-list">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="admin-action-row">
+                    <button id="reset-db-btn" class="btn-secondary" style="border-color: var(--danger); color: var(--danger); font-size: 0.8rem; padding: 0.5rem 1rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M3 21v-5h5"></path></svg>
+                        Reset Database to Default
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 2: Add Student Form -->
+            <div id="tab-pane-add" class="admin-tab-pane">
+                <form id="admin-add-student-form">
+                    <div class="admin-card" style="margin-bottom: 1.5rem;">
+                        <h3 style="font-size: 1rem; margin-bottom: 1rem; color: var(--brand-navy-light);">Student Info</h3>
+                        <div class="admin-form-group">
+                            <label for="admin-roll">Roll Number (10 digits)</label>
+                            <input type="text" id="admin-roll" class="admin-input" placeholder="e.g. 1220101001" required maxlength="10" minlength="10" pattern="\d{10}">
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="admin-enroll">Enrollment Number</label>
+                            <input type="text" id="admin-enroll" class="admin-input" placeholder="e.g. BBDU1220101001" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="admin-name">Student Name</label>
+                            <input type="text" id="admin-name" class="admin-input" placeholder="e.g. Amit Patel" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="admin-father">Father's Name</label>
+                            <input type="text" id="admin-father" class="admin-input" placeholder="e.g. Ramesh Patel" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="admin-mother">Mother's Name</label>
+                            <input type="text" id="admin-mother" class="admin-input" placeholder="e.g. Meera Patel" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="admin-school">School Name</label>
+                            <input type="text" id="admin-school" class="admin-input" placeholder="e.g. School of Engineering" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="admin-course">Course Name / Branch</label>
+                            <input type="text" id="admin-course" class="admin-input" placeholder="e.g. B.Tech Computer Science & Engineering" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="admin-sem">Semester / Year</label>
+                            <input type="text" id="admin-sem" class="admin-input" placeholder="e.g. VI Semester / III Year" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="admin-session">Session Year</label>
+                            <input type="text" id="admin-session" class="admin-input" placeholder="e.g. 2025-2026" required>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1rem; color: var(--brand-navy-light);">Course Marks & Grades</h3>
+                            <button type="button" id="admin-add-subject-row" class="btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem; border-radius: 6px;">
+                                + Add Subject
+                            </button>
+                        </div>
+                        
+                        <div id="admin-subject-rows-container">
+                            <!-- Subject entry rows added here by script -->
+                        </div>
+                    </div>
+
+                    <div class="admin-action-row">
+                        <button type="button" id="admin-cancel-add-btn" class="btn-secondary">Cancel</button>
+                        <button type="submit" id="admin-save-student-btn" class="btn-primary">Save Student Record</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TAB 3: System Analytics -->
+            <div id="tab-pane-stats" class="admin-tab-pane">
+                <div class="analytics-grid">
+                    <div class="analytics-stat-card">
+                        <h3>Total Registered</h3>
+                        <p id="stat-total-students">0</p>
+                    </div>
+                    <div class="analytics-stat-card">
+                        <h3>Pass Percentage</h3>
+                        <p id="stat-pass-rate">0%</p>
+                    </div>
+                    <div class="analytics-stat-card">
+                        <h3>Average SGPA</h3>
+                        <p id="stat-avg-sgpa">0.00</p>
+                    </div>
+                    <div class="analytics-stat-card">
+                        <h3>Top Performer SGPA</h3>
+                        <p id="stat-top-sgpa">0.00</p>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Grade Distribution Breakdown</h3>
+                        <div class="chart-bar-list" id="grade-chart-list">
+                            <!-- Populated dynamically by script -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Image Lightbox Modal -->
+    <div id="image-lightbox-modal" class="lightbox-modal" aria-hidden="true">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button id="lightbox-close-btn" class="lightbox-close" aria-label="Close photo view">&times;</button>
+            <img id="lightbox-img" src="" alt="Campus Photo Preview">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- Global Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Official Website Footer -->
+    <footer>
+        <div class="footer-container">
+            <p><strong>Babu Banarasi Das University, Lucknow</strong></p>
+            <p style="font-size: 0.75rem; margin-top: 0.3rem; color: #64748b;">Faizabad Road, Akhilesh Das Nagar, Lucknow, Uttar Pradesh 226028</p>
+            <p style="font-size: 0.75rem; color: #64748b;">For assistance, reach out to Examination Helpdesk at <a href="mailto:exam.helpdesk@bbdu.ac.in" style="color: var(--brand-gold); text-decoration: none;">exam.helpdesk@bbdu.ac.in</a></p>
+            <p style="font-size: 0.7rem; margin-top: 1.5rem; color: #475569;">&copy; 2026 Babu Banarasi Das University. All rights reserved. (Clone Portal for Simulation & Demonstration Purposes Only)</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Logic Handler -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="100%" height="100%">
+    <defs>
+        <clipPath id="d-shape">
+            <path d="M 40,20 L 230,20 C 330,20 370,60 370,180 C 370,300 330,340 230,340 L 40,340 Z" />
+        </clipPath>
+    </defs>
+    
+    <!-- Main Red D Outer Badge -->
+    <path d="M 40,20 L 230,20 C 330,20 370,60 370,180 C 370,300 330,340 230,340 L 40,340 Z" fill="#E31E38" />
+
+    <!-- Elephant Eye White Dot -->
+    <circle cx="105" cy="80" r="12" fill="#FFFFFF" />
+
+    <!-- Inner Navy Blue B-Curve Elephant Trunk Motif -->
+    <path d="M 105,20 C 180,20 205,70 175,140 C 145,210 280,220 300,340 L 160,340 C 180,260 90,200 135,130 C 160,90 120,50 40,50 L 40,20 Z" fill="#15335D" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" />
+
+    <!-- Stylized Elephant Trunk Swoosh Arc -->
+    <path d="M 60,195 C 100,205 150,185 180,140" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+
+    <!-- BBD UNIVERSITY Text Underneath -->
+    <text x="205" y="415" text-anchor="middle" font-family="'Outfit', 'Arial Black', sans-serif" font-weight="900" font-size="35" fill="#000000" letter-spacing="1">BBD UNIVERSITY</text>
+</svg>
